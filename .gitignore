@@ -1,0 +1,7 @@
+node_modules/
+.env*
+*.log
+*.tgz
+.dsh/
+global-memory/
+memories.json

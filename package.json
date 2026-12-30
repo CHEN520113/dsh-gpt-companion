@@ -1,0 +1,69 @@
+{
+  "name": "dsh-gpt-companion",
+  "version": "1.1.1",
+  "description": "让 DeepSeek Harness 的插队发送更像和 GPT 对话。长任务中随时提问、补充要求或调整方向，忙碌时可独立短答，主任务接着处理。支持主动进度提醒、后台监听、自定义性格和长期记忆。",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    ".": "./src/index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "client.js",
+    "icon.svg",
+    "locale/*.json",
+    "src",
+    "cordis.patch.yml",
+    "README.md",
+    "NOTICE.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": "0.3.0-rc.2 || 0.4.0-rc.2"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.2.0",
+    "@deepseek-ai/schemastery": "^3.20.0",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.2 || 0.4.0-rc.2",
+    "@deepseek-ai/dsh-system-prompt": "0.3.0-rc.2 || 0.4.0-rc.2",
+    "@deepseek-ai/dsh-home-paths": "0.3.0-rc.2 || 0.4.0-rc.2",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.2 || 0.4.0-rc.2",
+    "@deepseek-ai/dsh-session": "0.3.0-rc.2 || 0.4.0-rc.2",
+    "@deepseek-ai/dsh-session-store": "0.3.0-rc.2 || 0.4.0-rc.2"
+  },
+  "author": "ACHENG & lanniedawanghhh",
+  "contributors": [
+    {
+      "name": "ACHENG"
+    },
+    {
+      "name": "lanniedawanghhh"
+    }
+  ],
+  "scripts": {
+    "test": "node --test check.test.mjs"
+  },
+  "license": "MIT"
+}
